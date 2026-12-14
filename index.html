@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ephemeral Chat v3. Private peer-to-peer WebCrypto messaging inside browser memory with 60-digit safety verification, zero accounts, and zero disk writes.">
+<title>Ephemeral Chat | Private Rooms Built in Browser Memory</title>
+<link rel="icon" type="image/svg+xml" href="./img/triquetra-icon.svg">
+<link rel="preload" href="./fonts/redhatdisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Ephemeral Chat Home">
+      <img class="brand-emblem" src="./img/triquetra-icon.svg" alt="Red Triquetra Knot Emblem" width="44" height="44">
+      <span class="wordmark">Ephemeral</span>
+      <span class="ver-badge">v3</span>
+    </a>
+
+    <div class="header-chapter" aria-live="polite">
+      <span class="chapter-pulse" aria-hidden="true"></span>
+      <span class="chapter-label" id="headerChapter">Private Rooms</span>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#proof">Live Proof</a>
+      <a href="#lifecycle">Lifecycle</a>
+      <a href="#sandbox">Sandbox</a>
+      <a href="#compare">Safety</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#relay">Self-Host</a>
+      <a class="btn btn-primary btn-sm" href="./app.html">Open App</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Band 1: Obsidian Hero with Monumental Floating Slender Red Triquetra Knot -->
+  <section class="band band-hero px-grid-bg" data-chapter="Private Rooms">
+    <div class="container hero-shell">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Zero-Disk WebCrypto Messenger</p>
+          <h1>Private Rooms<br><span class="morph-slot"><span class="h1-morph" id="heroMorph">Built to Vanish</span></span></h1>
+          <p class="lede">Forge non-extractable keys inside tab memory, verify 60 spoken digits, and erase every trace on exit.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="./app.html">Launch Private Room</a>
+            <a class="btn btn-ghost" href="#proof">Watch Live Proof</a>
+          </div>
+          <dl class="hero-stats" aria-label="Privacy Guarantees">
+            <div><dt>0</dt><dd>Accounts</dd></div>
+            <div><dt>0 B</dt><dd>On Disk</dd></div>
+            <div><dt>60</dt><dd>Safety Digits</dd></div>
+            <div><dt>120s</dt><dd>Relay TTL</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" data-visual>
+          <div class="hero-aura" aria-hidden="true"></div>
+          <img class="hero-knot" src="./img/hero-triquetra-red.svg" width="520" height="534" alt="Transparent sculpted crimson red obsidian Triquetra knot with brushed titanium edges and emerald light refraction">
+        </div>
+      </div>
+
+      <!-- Docked Non-Overlapping Liquid Glass Flow Strip -->
+      <div class="hero-stage liquid-glass glow-card" id="heroStage">
+        <div class="pixel-wipe" data-wipe="hero" aria-hidden="true"></div>
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Room Flow Preview">
+            <button class="stage-tab" type="button" role="tab" data-preview="forge" aria-selected="true">Create Room</button>
+            <button class="stage-tab" type="button" role="tab" data-preview="verify" aria-selected="false">Verify 60 Digits</button>
+            <button class="stage-tab" type="button" role="tab" data-preview="live" aria-selected="false">Converse Privately</button>
+          </div>
+          <span class="cipher-pill">X25519 + AES-256-GCM</span>
+        </div>
+
+        <div class="stage-screen" data-screen="forge" data-active="true">
+          <div class="split-preview">
+            <div class="mini-card">
+              <div class="mini-head">Host Invite Link</div>
+              <div class="mini-code">Slot K7M-2QD</div>
+              <div class="mini-url">#slot=9b21...e4f8</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-head">Guest Sealed Answer</div>
+              <div class="mini-code">Single-Pickup Envelope</div>
+              <div class="mini-url">Auto-erased in 120s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-screen" data-screen="verify" hidden>
+          <div class="sas-preview">
+            <div class="sas-cells" aria-label="Sample 60-Digit Safety Check">
+              <span>4819</span><span>0372</span><span>9154</span><span>6208</span>
+              <span>7731</span><span>5490</span><span>1826</span><span>6643</span>
+            </div>
+            <div class="sas-status">Authenticated confirmation unlocks encrypted transport across both tabs.</div>
+          </div>
+        </div>
+
+        <div class="stage-screen" data-screen="live" hidden>
+          <div class="chat-preview">
+            <div class="p-bubble in">Safety digits match across both tabs.</div>
+            <div class="p-bubble out">Confirmed. Fresh cipher key derived per line.</div>
+            <div class="p-bubble sys">Mutual Burn zeros active keys in both tabs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: Packaged Actual-Use Two-Peer Video Proof -->
+  <section class="band band-proof px-grid-bg" id="proof" data-chapter="Live Two-Peer Proof">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Recorded Two-Peer Session</p>
+          <h2>Live Browser Proof Without Server Storage</h2>
+        </div>
+        <p class="section-sub">Watch Peer A and Peer B negotiate X25519 keys, confirm 60 safety digits, exchange AES-256-GCM frames, and run directly from browser memory.</p>
+      </div>
+
+      <div class="proof-layout">
+        <div class="proof-chapters liquid-glass glow-card">
+          <h3>Walkthrough Chapters</h3>
+          <div class="chapter-list" role="tablist" aria-label="Live Proof Chapters">
+            <button class="chapter-btn" type="button" role="tab" data-time="0" data-label="Invite Fragment" aria-selected="true">Create Room Link</button>
+            <button class="chapter-btn" type="button" role="tab" data-time="2.5" data-label="60-Digit Check" aria-selected="false">Verify 60 Digits</button>
+            <button class="chapter-btn" type="button" role="tab" data-time="5.5" data-label="Encrypted Frame" aria-selected="false">Send Sealed Chat</button>
+            <button class="chapter-btn" type="button" role="tab" data-time="8.2" data-label="Memory Wipe" aria-selected="false">Trigger Mutual Burn</button>
+          </div>
+          <div class="proof-controls">
+            <button class="btn btn-sm" id="proofToggle" type="button">Pause Video</button>
+            <a class="btn btn-primary btn-sm" href="./app.html">Open Live Messenger</a>
+          </div>
+          <p class="proof-note" id="proofCaption">Invite secrets remain inside the URL fragment hash and clear immediately on boot.</p>
+        </div>
+
+        <div class="proof-frame liquid-glass" data-visual>
+          <div class="proof-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="chrome-title">Peer A Host + Peer B Guest</span>
+            <span class="mono-tag" id="proofBadge">Invite Fragment</span>
+          </div>
+          <div class="video-stage">
+            <div class="pixel-wipe" data-wipe="video" aria-hidden="true"></div>
+            <video id="proofVideo" src="./media/ephemeral-live-proof.mp4" poster="./img/live-proof-poster.webp" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Recorded two-peer encrypted Ephemeral Chat v3 session"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Pinned Viewport Session Lifecycle + Vertical Step Rail + Bayer Canvas -->
+  <section class="band band-lifecycle px-grid-bg" id="lifecycle" data-chapter="Session Lifecycle">
+    <div class="container lifecycle-track" id="lifecycleTrack">
+      <div class="lifecycle-sticky">
+        <div class="lifecycle-grid">
+          <div class="lifecycle-copy liquid-glass">
+            <div class="lifecycle-top">
+              <p class="eyebrow">Session Lifecycle</p>
+              <span class="mono-tag" id="lcMeta">X25519 Ephemeral Keygen</span>
+            </div>
+            <div class="lifecycle-progress" aria-hidden="true">
+              <div class="lifecycle-progress-fill" id="lcProgressFill"></div>
+            </div>
+            <h2><span class="morph-slot"><span class="h1-morph" id="lcTitle">Forge Keys in Volatile RAM</span></span></h2>
+            <p class="lifecycle-body" id="lcBody">Each browser tab generates non-extractable X25519 pairs and derives session secrets strictly inside live RAM without touching cookies or storage.</p>
+            <div class="lc-rail" role="tablist" aria-label="Session Lifecycle Stages">
+              <button class="lc-step" type="button" role="tab" data-lc="0" aria-selected="true">
+                <span class="lc-step-name">Forge in RAM</span>
+                <span class="lc-step-code">X25519</span>
+              </button>
+              <button class="lc-step" type="button" role="tab" data-lc="1" aria-selected="false">
+                <span class="lc-step-name">Verify 60 Digits</span>
+                <span class="lc-step-code">SHA-256</span>
+              </button>
+              <button class="lc-step" type="button" role="tab" data-lc="2" aria-selected="false">
+                <span class="lc-step-name">Burn Cleanly</span>
+                <span class="lc-step-code">0 B</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lifecycle-canvas-frame liquid-glass" data-visual>
+            <div class="proof-chrome">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="chrome-title">Volatile RAM Key State</span>
+              <span class="mono-tag" id="lcStageTag">Memory Isolation</span>
+            </div>
+            <canvas id="lifecycleBitmap" width="640" height="440" aria-label="Ordered-dither cryptographic state visualization"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: Live Browser WebCrypto Workbench -->
+  <section class="band band-sandbox px-grid-bg" id="sandbox" data-chapter="WebCrypto Bench">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Interactive Cryptographic Bench</p>
+          <h2><span class="h2-accent">Verify the Math</span> Inside This Tab</h2>
+        </div>
+        <p class="section-sub">Execute native WebCrypto key generation, safety numbering, AES-GCM framing, and tampering rejection inside tab RAM.</p>
+      </div>
+
+      <div class="sandbox-banner" data-visual>
+        <img src="./img/sandbox-chamber.webp" width="1344" height="756" alt="Dual obsidian optical crystal prisms linked by an emerald verification beam">
+        <div class="sandbox-progress" aria-label="Active Protocol Stage">
+          <div class="sandbox-progress-head">
+            <span class="mono-tag" id="sbStageName">Stage: Forge Ephemeral Keys</span>
+            <span class="sandbox-step-note" id="sbStageHint">Use the controls below to step through live browser WebCrypto.</span>
+          </div>
+          <div class="lifecycle-progress" aria-hidden="true">
+            <div class="lifecycle-progress-fill" id="sbProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sandbox-toolbar">
+        <button class="btn btn-primary" id="sbForge" type="button">Generate Keys</button>
+        <button class="btn" id="sbVerify" type="button">Confirm Match</button>
+        <button class="btn btn-warn" id="sbTamper" type="button" aria-pressed="false">Simulate Interception</button>
+        <button class="btn btn-danger" id="sbBurn" type="button">Burn Session</button>
+        <div class="sb-badge" id="sbStatus">Status: Ready</div>
+      </div>
+
+      <div class="sandbox-grid">
+        <article class="sb-col liquid-glass glow-card">
+          <header class="sb-col-head">
+            <h3>Sender Tab</h3>
+            <span class="mono-tag" id="sbSuite">Pending</span>
+          </header>
+          <div class="sb-kv">
+            <span class="kv-lbl">Public Key</span>
+            <code class="kv-val" id="sbPubA">Generate keys first</code>
+          </div>
+          <div class="sb-kv">
+            <span class="kv-lbl">URL Fragment Secret</span>
+            <code class="kv-val" id="sbFrag">#slot=...</code>
+          </div>
+          <div class="sb-composer">
+            <label class="sr-only" for="sbInput">Message to Seal and Transmit</label>
+            <input id="sbInput" type="text" value="Meet at pier nine at 21:00 UTC." maxlength="140" placeholder="Write a confidential message">
+            <button class="btn btn-primary" id="sbSend" type="button" disabled>Seal &amp; Send</button>
+          </div>
+          <div class="sb-presets">
+            <button class="chip-btn" type="button" data-preset="Verify digest before release.">Verify Digest</button>
+            <button class="chip-btn" type="button" data-preset="Burn room after readout.">Burn Readout</button>
+          </div>
+        </article>
+
+        <article class="sb-col liquid-glass glow-card">
+          <header class="sb-col-head">
+            <h3>Relay Wire</h3>
+            <span class="mono-tag" id="sbRelayTag">Empty</span>
+          </header>
+          <p class="sb-note">Only authenticated ciphertext passes through server memory. Plaintext messages never touch disk or request logs.</p>
+          <pre class="sb-wire" id="sbWire">{ "status": "idle", "diskBytes": 0 }</pre>
+          <div class="sb-meta-row">
+            <span>Frame <strong id="sbCounter">0</strong></span>
+            <span>Auth: <strong>AES-256-GCM</strong></span>
+          </div>
+        </article>
+
+        <article class="sb-col liquid-glass glow-card">
+          <header class="sb-col-head">
+            <h3>Receiver Tab</h3>
+            <span class="mono-tag" id="sbLockState">Gated</span>
+          </header>
+          <div class="sb-sas-box" id="sbSasBox">
+            <span class="kv-lbl">Computed 60-Digit Safety Code</span>
+            <code class="sb-sas-digits" id="sbSasDigits">Waiting for key exchange</code>
+          </div>
+          <div class="sb-log" id="sbLog" aria-live="polite">
+            <div class="sb-msg sys">Generate keys and confirm the matching digits to open encrypted delivery.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 5: Messenger Safety Comparison (Signal, Telegram, Threema, WhatsApp vs Ephemeral v3) -->
+  <section class="band band-compare px-grid-bg" id="compare" data-chapter="Messenger Safety">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Messenger Safety Matrix</p>
+          <h2>Private by Design Against Every Major Chat App</h2>
+        </div>
+        <p class="section-sub">Traditional encrypted apps still anchor identity to phones, accounts, and persistent device databases. Ephemeral removes the footprint entirely.</p>
+      </div>
+
+      <figure class="compare-visual" data-visual aria-label="Traditional App Footprint versus RAM-Only Room">
+        <svg viewBox="0 0 1120 96" width="1120" height="96" aria-hidden="true">
+          <rect x="4" y="8" width="520" height="80" rx="12" fill="#131920" stroke="#3c262a" stroke-width="1.5" />
+          <circle cx="44" cy="48" r="14" fill="#2c1619" stroke="#ff4d42" stroke-width="2" />
+          <path d="M 70 48 H 180" stroke="#472d31" stroke-width="2" />
+          <rect x="192" y="24" width="128" height="48" rx="8" fill="#1c1417" stroke="#ff4d42" stroke-width="1.5" />
+          <path d="M 332 48 H 396" stroke="#472d31" stroke-width="2" />
+          <rect x="404" y="24" width="96" height="48" rx="8" fill="#1c1417" stroke="#784248" stroke-width="1.5" />
+          <rect x="596" y="8" width="520" height="80" rx="12" fill="#0c1916" stroke="#225747" stroke-width="1.5" />
+          <circle cx="636" cy="48" r="14" fill="#123429" stroke="#5ee8b7" stroke-width="2" />
+          <path class="packet-line" d="M 664 48 H 840" stroke="#5ee8b7" stroke-width="2.5" stroke-dasharray="7 5" />
+          <rect x="852" y="24" width="108" height="48" rx="8" fill="#102a22" stroke="#5ee8b7" stroke-width="1.5" />
+          <path class="packet-line" d="M 972 48 H 1044" stroke="#5ee8b7" stroke-width="2.5" stroke-dasharray="7 5" />
+          <circle cx="1072" cy="48" r="14" fill="#123429" stroke="#5ee8b7" stroke-width="2" />
+        </svg>
+        <figcaption class="sb-meta-row">
+          <span>Legacy Apps: Phone Identity, Cloud Server, Persistent Disk</span>
+          <span>Ephemeral v3: Volatile Tab RAM Only</span>
+        </figcaption>
+      </figure>
+
+      <div class="compare-shell liquid-glass">
+        <div class="table-scroll">
+          <table class="compare-table-dark">
+            <thead>
+              <tr>
+                <th>Security Property</th>
+                <th>Telegram</th>
+                <th>WhatsApp</th>
+                <th>Signal</th>
+                <th>Threema</th>
+                <th class="col-emph">Ephemeral v3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Identity or Account</td>
+                <td class="cell-risk">Phone number</td>
+                <td class="cell-risk">Phone number</td>
+                <td class="cell-risk">Phone number</td>
+                <td>Random paid ID</td>
+                <td class="col-emph">None</td>
+              </tr>
+              <tr>
+                <td>Default Encryption</td>
+                <td class="cell-risk">Cloud chats plaintext</td>
+                <td>E2EE + metadata</td>
+                <td>Signal Protocol</td>
+                <td>NaCl E2EE</td>
+                <td class="col-emph">Mandatory X25519 + GCM</td>
+              </tr>
+              <tr>
+                <td>Local Device Storage</td>
+                <td class="cell-risk">Cloud + cache</td>
+                <td class="cell-risk">Local DB + cloud backup</td>
+                <td>Encrypted SQLite</td>
+                <td>Encrypted DB</td>
+                <td class="col-emph">0 B on disk (RAM only)</td>
+              </tr>
+              <tr>
+                <td>Contact Graph Exposure</td>
+                <td class="cell-risk">Contacts + IP</td>
+                <td class="cell-risk">Meta social graph</td>
+                <td>Hashed directory</td>
+                <td>Minimal queue</td>
+                <td class="col-emph">Zero contact list</td>
+              </tr>
+              <tr>
+                <td>Relay Queue Retention</td>
+                <td class="cell-risk">Persistent cloud</td>
+                <td class="cell-risk">Queued on server</td>
+                <td>Queued until delivery</td>
+                <td>Until delivery</td>
+                <td class="col-emph">120s RAM, burned on pickup</td>
+              </tr>
+              <tr>
+                <td>Verification Model</td>
+                <td class="cell-risk">Cloud secret check</td>
+                <td>60-digit code</td>
+                <td>60-digit number</td>
+                <td>QR fingerprint</td>
+                <td class="col-emph">Mandatory before chat opens</td>
+              </tr>
+              <tr>
+                <td>Deployment Footprint</td>
+                <td>Store app binary</td>
+                <td>Store app binary</td>
+                <td>Store app binary</td>
+                <td>Paid store app</td>
+                <td class="col-emph">One 69 KB HTML file</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-footnote">Ideal when counsel, journalists, incident teams, or founders need a verified room without app installs, identity registration, or seized chat history.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Scrubbed Fine Bleeding Pixel Bridge (#0b131d -> #f2f6f4) -->
+  <canvas class="px-scroll-bridge" data-px-bridge data-from="#0b131d" data-to="#f2f6f4" height="152" aria-hidden="true"></canvas>
+
+  <!-- Band 6: Daylight Editorial Architecture & Ratchet Core Specimen -->
+  <section class="band band-arch" id="architecture" data-chapter="Zero-Server Spec">
+    <div class="container">
+      <div class="section-head light">
+        <div>
+          <p class="eyebrow">Zero-Server Architecture</p>
+          <h2>Why Ephemeral Leaves <span class="h2-arch-accent">Nothing to Seize</span></h2>
+        </div>
+        <p class="section-sub">Every secret stays inside volatile tab memory and never enters SQLite, local storage, backups, or server logs.</p>
+      </div>
+
+      <div class="arch-layout">
+        <div class="arch-feature-row">
+          <figure class="arch-specimen-card" data-visual aria-label="Ratchet Core Hardware and Exchange Path">
+            <div class="specimen-visual">
+              <img src="./img/ratchet-core.webp" width="1344" height="756" alt="Precision machined dark titanium ratchet rings with emerald light pulses and crimson locking jewel">
+            </div>
+            <div class="arch-schematic">
+              <svg class="arch-svg" viewBox="0 0 880 100" width="880" height="100" aria-hidden="true">
+                <rect x="8" y="8" width="864" height="84" rx="12" fill="#091015" stroke="#1d352e" stroke-width="1.5" />
+                <circle cx="88" cy="50" r="20" fill="#2b1216" stroke="#ff4d42" stroke-width="2" />
+                <circle cx="88" cy="50" r="7" fill="#ff4d42" />
+                <line x1="116" y1="50" x2="288" y2="50" stroke="#28423a" stroke-width="2" />
+                <path class="packet-line" d="M 116 50 Q 202 18 288 50" fill="none" stroke="#ff4d42" stroke-width="2.5" stroke-dasharray="7 5" />
+                <rect x="298" y="22" width="284" height="56" rx="10" fill="#0c1c17" stroke="#5ee8b7" stroke-width="1.5" />
+                <rect x="318" y="38" width="24" height="24" rx="5" fill="#134837" />
+                <line x1="358" y1="44" x2="554" y2="44" stroke="#5ee8b7" stroke-width="2" />
+                <line x1="358" y1="58" x2="508" y2="58" stroke="#366253" stroke-width="2" />
+                <line x1="592" y1="50" x2="764" y2="50" stroke="#28423a" stroke-width="2" />
+                <path class="packet-line" d="M 592 50 Q 678 82 764 50" fill="none" stroke="#5ee8b7" stroke-width="2.5" stroke-dasharray="7 5" />
+                <circle cx="792" cy="50" r="20" fill="#0f2b22" stroke="#5ee8b7" stroke-width="2" />
+                <circle cx="792" cy="50" r="7" fill="#5ee8b7" />
+              </svg>
+              <figcaption class="arch-schematic-cap">Peer A Fragment &rarr; Blind RAM Relay &rarr; Peer B Per-Line Cipher</figcaption>
+            </div>
+          </figure>
+
+          <div class="arch-specs">
+            <div class="pixel-wipe" data-wipe="arch" aria-hidden="true"></div>
+            <div class="spec-tabs" role="tablist" aria-label="Architecture Layers">
+              <button class="spec-tab" type="button" role="tab" data-layer="agreement" aria-selected="true">Handshake</button>
+              <button class="spec-tab" type="button" role="tab" data-layer="ratchet" aria-selected="false">Forward Keying</button>
+              <button class="spec-tab" type="button" role="tab" data-layer="relay" aria-selected="false">Blind Relay</button>
+              <button class="spec-tab" type="button" role="tab" data-layer="memory" aria-selected="false">Memory Erase</button>
+            </div>
+            <div class="spec-panel" id="archDetail">
+              <div class="spec-panel-body" id="archDetailBody">
+                <h3>Three-Secret X25519 Agreement</h3>
+                <p>Each peer derives both ephemeral and session-static WebCrypto pairs. Three shared secrets bind directly to both encrypted transport fingerprints before messaging opens.</p>
+                <ul class="spec-list">
+                  <li>Confirmation requires an authenticated frame under agreed session keys.</li>
+                  <li>Pre-verification chat payloads fail validation before rendering.</li>
+                  <li>Works across modern browsers with automatic P-256 curve fallback.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-matrix" data-visual-shape>
+          <div class="arch-node">
+            <span class="node-kicker">Browser Keys</span>
+            <strong>Non-Extractable X25519</strong>
+            <span>P-256 curve fallback included</span>
+          </div>
+          <div class="arch-node dark">
+            <span class="node-kicker">Human Check</span>
+            <strong>60-Digit Spoken Match</strong>
+            <span>Blocks silent interception</span>
+          </div>
+          <div class="arch-node">
+            <span class="node-kicker">Direct Stream</span>
+            <strong>Per-Message Cipher</strong>
+            <span>Fresh AES-GCM key per line</span>
+          </div>
+          <div class="arch-node">
+            <span class="node-kicker">Link Safety</span>
+            <strong>Fragment Isolation</strong>
+            <span>Secret never enters URL path</span>
+          </div>
+          <div class="arch-node">
+            <span class="node-kicker">Relay Memory</span>
+            <strong>Opaque Memory Slot</strong>
+            <span>Cleared on pickup or TTL</span>
+          </div>
+          <div class="arch-node">
+            <span class="node-kicker">Exit Wipe</span>
+            <strong>Instant Buffer Zeroing</strong>
+            <span>Panic Wipe reloads clean</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Scrubbed Fine Bleeding Pixel Bridge (#f2f6f4 -> #0c0a0d) -->
+  <canvas class="px-scroll-bridge" data-px-bridge data-from="#f2f6f4" data-to="#0c0a0d" height="152" aria-hidden="true"></canvas>
+
+  <!-- Band 7: Carbon Optical Prism & Defense Matrix -->
+  <section class="band band-security px-grid-bg" id="security" data-chapter="Optical Hardening">
+    <div class="container">
+      <div class="security-hero" data-visual>
+        <div class="security-copy">
+          <p class="eyebrow">Optical Hardening</p>
+          <h2>Built Against Interception and Leaked Memory</h2>
+          <p class="section-sub">Every layer assumes a hostile network and an untrusted host. Nothing runs unless you open the HTML file.</p>
+        </div>
+        <figure class="prism-frame" data-visual-shape>
+          <img src="./img/vault-prism.webp" width="1344" height="756" alt="Precision obsidian optical prism splitting an emerald beam">
+        </figure>
+      </div>
+
+      <div class="threat-grid" id="threatGrid">
+        <article class="threat-card liquid-glass glow-card" data-cat="crypto">
+          <span class="cat-pill">AES-GCM Authenticated</span>
+          <h3>Signed Safety Confirmation</h3>
+          <p>Verification travels strictly inside encrypted AES-GCM frames. Unverified messages cannot reach your screen.</p>
+        </article>
+        <article class="threat-card liquid-glass glow-card" data-cat="crypto">
+          <span class="cat-pill">HKDF-SHA256 Chain</span>
+          <h3>Per-Line Key Advancement</h3>
+          <p>Each message draws a one-time encryption key that advances only after strict sequence and tag checks pass.</p>
+        </article>
+        <article class="threat-card liquid-glass glow-card" data-cat="relay">
+          <span class="cat-pill">Socket IP Bound</span>
+          <h3>Socket IP Rate Shield</h3>
+          <p>Spoofed forwarding headers are rejected by default, keeping public rendezvous slots resilient against flooding.</p>
+        </article>
+        <article class="threat-card liquid-glass glow-card" data-cat="relay">
+          <span class="cat-pill">Constant-Time 256-Bit</span>
+          <h3>Cryptographic Room Erasure</h3>
+          <p>Burn tokens validate in constant time and remove the sealed rendezvous slot from server RAM immediately.</p>
+        </article>
+        <article class="threat-card liquid-glass glow-card" data-cat="memory">
+          <span class="cat-pill">URL Hash Only</span>
+          <h3>URL Fragment Handoff</h3>
+          <p>Room secrets stay behind the hash sign, scrub cleanly from history on boot, and never enter web logs.</p>
+        </article>
+        <article class="threat-card liquid-glass glow-card" data-cat="memory">
+          <span class="cat-pill">Non-Extractable Key</span>
+          <h3>Non-Extractable Private Keys</h3>
+          <p>Private key material stays locked against script export, and Panic Wipe zeros buffers before clean reload.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Scrubbed Fine Bleeding Pixel Bridge (#0c0a0d -> #edf2ef) -->
+  <canvas class="px-scroll-bridge" data-px-bridge data-from="#0c0a0d" data-to="#edf2ef" height="152" aria-hidden="true"></canvas>
+
+  <!-- Band 8: Daylight Flagship Breach Resistance Breakdown -->
+  <section class="band band-barriers" id="barriers" data-chapter="Breach Resistance">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Hardened Defense Depth</p>
+          <h2>What an External Attacker Must <span class="h2-arch-accent">Break</span></h2>
+        </div>
+        <p class="section-sub">Reaching an active session requires defeating five independent barriers in sequence before the link and memory expire.</p>
+      </div>
+
+      <div class="barrier-showcase">
+        <figure class="barrier-photo" data-visual>
+          <img src="./img/breach-fortress.webp" width="1344" height="756" alt="Precision obsidian pyramid prism trapping an optical emerald beam on dark titanium">
+        </figure>
+        <div class="barrier-sim liquid-glass" data-visual>
+          <div class="proof-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="chrome-title">Active Shield Depth</span>
+            <span class="mono-tag" id="barrierSimTag">URL Fragment &amp; Blind Slot</span>
+          </div>
+          <canvas id="barrierCanvas" width="600" height="338" aria-label="Interactive five-layer cryptographic defense simulation"></canvas>
+        </div>
+      </div>
+
+      <div class="barrier-stack" aria-label="Five Cryptographic Barriers">
+        <article class="barrier-row active" data-barrier="0">
+          <span class="barrier-pill">Expires in 120s</span>
+          <div class="barrier-info">
+            <h3>URL Fragment &amp; Blind Slot</h3>
+            <p>Invite secrets stay inside the URL hash and wrap a 256-bit SHA-256 slot key that vanishes after pickup or 120 seconds.</p>
+          </div>
+          <div class="barrier-time">
+            <span class="barrier-val">&gt; 10^50 Years</span>
+            <span class="barrier-sub">Brute-Force Time</span>
+          </div>
+        </article>
+        <article class="barrier-row" data-barrier="1">
+          <span class="barrier-pill">Blocked on Probe</span>
+          <div class="barrier-info">
+            <h3>Socket Rate &amp; Burn Shield</h3>
+            <p>Strict socket IP throttling, 16 KiB envelope caps, and constant-time 256-bit burn tokens stop automated slot scanning.</p>
+          </div>
+          <div class="barrier-time">
+            <span class="barrier-val">&gt; 10^50 Years</span>
+            <span class="barrier-sub">Token Forgery</span>
+          </div>
+        </article>
+        <article class="barrier-row" data-barrier="2">
+          <span class="barrier-pill">128-Bit Curve</span>
+          <div class="barrier-info">
+            <h3>Three-Secret X25519 Handshake</h3>
+            <p>Ephemeral and static ECDH keys bind directly to WebRTC DTLS fingerprints so wiretaps capture only encrypted noise.</p>
+          </div>
+          <div class="barrier-time">
+            <span class="barrier-val">&gt; 10^13 Years</span>
+            <span class="barrier-sub">Key Recovery</span>
+          </div>
+        </article>
+        <article class="barrier-row" data-barrier="3">
+          <span class="barrier-pill">10^60 Space</span>
+          <div class="barrier-info">
+            <h3>Mandatory 60-Digit Check</h3>
+            <p>Both peers verify a spoken SHA-256 safety code before messaging opens, exposing silent interception immediately.</p>
+          </div>
+          <div class="barrier-time">
+            <span class="barrier-val">&gt; 10^34 Years</span>
+            <span class="barrier-sub">MITM Collision</span>
+          </div>
+        </article>
+        <article class="barrier-row" data-barrier="4">
+          <span class="barrier-pill">0 B on Disk</span>
+          <div class="barrier-info">
+            <h3>Per-Line AES-256-GCM Ratchet</h3>
+            <p>Every line draws a one-time 256-bit key in volatile RAM, leaving zero device history or server logs to recover after exit.</p>
+          </div>
+          <div class="barrier-time">
+            <span class="barrier-val">&gt; 10^50 Years</span>
+            <span class="barrier-sub">Per-Frame Break</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="barrier-callout" data-visual-shape>
+        <div class="callout-metric">
+          <span class="callout-num">10^18 ops/s</span>
+          <span class="callout-lbl">Classical Brute-Force Baseline</span>
+        </div>
+        <div class="callout-copy">
+          <h3>Hardened Against Remote Attack</h3>
+          <p>Even a quintillion guesses per second cannot defeat five stacked gates before invites vanish and tab RAM wipes. Assumes uncompromised peer devices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Scrubbed Fine Bleeding Pixel Bridge (#edf2ef -> #0b1218) -->
+  <canvas class="px-scroll-bridge" data-px-bridge data-from="#edf2ef" data-to="#0b1218" height="152" aria-hidden="true"></canvas>
+
+  <!-- Band 9: Bayer-Dithered Halftone Bitmap Use-Case Cards -->
+  <section class="band band-cases px-grid-bg" id="usecases" data-chapter="Field Use Cases">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">High-Stakes Conversations</p>
+          <h2>Built for Rooms That Cannot Leak</h2>
+        </div>
+        <p class="section-sub">Deploy instant private rooms across devices with zero account history, zero local persistence, and ordered-dither optical clarity.</p>
+      </div>
+
+      <div class="bitmap-grid">
+        <article class="bitmap-card liquid-glass glow-card" data-visual>
+          <div class="bitmap-canvas-wrap">
+            <canvas class="bitmap-card-canvas" data-src="./img/ratchet-core.webp" width="420" height="236" aria-label="Ordered-dither ratchet core artwork"></canvas>
+            <span class="bitmap-tag">Source Protection</span>
+          </div>
+          <div class="bitmap-body">
+            <h3>Investigative Sources</h3>
+            <p>Exchange documents or briefings in a single browser session without registering a phone number or SIM identity.</p>
+          </div>
+        </article>
+
+        <article class="bitmap-card liquid-glass glow-card" data-visual>
+          <div class="bitmap-canvas-wrap">
+            <canvas class="bitmap-card-canvas" data-src="./img/vault-prism.webp" width="420" height="236" aria-label="Ordered-dither optical prism artwork"></canvas>
+            <span class="bitmap-tag">Board and M&amp;A</span>
+          </div>
+          <div class="bitmap-body">
+            <h3>Legal and Deal Counsel</h3>
+            <p>Verify spoken safety digits on a quick voice check so external observers leave with unreadable wire noise.</p>
+          </div>
+        </article>
+
+        <article class="bitmap-card liquid-glass glow-card" data-visual>
+          <div class="bitmap-canvas-wrap">
+            <canvas class="bitmap-card-canvas" data-src="./img/relay-chamber.webp" width="420" height="236" aria-label="Ordered-dither relay chamber artwork"></canvas>
+            <span class="bitmap-tag">Clean Recovery</span>
+          </div>
+          <div class="bitmap-body">
+            <h3>Incident Response</h3>
+            <p>Open one portable 69 KB HTML messenger during live compromise triage when primary messaging tools sit untrusted.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Scrubbed Fine Bleeding Pixel Bridge (#0b1218 -> #e9efec) -->
+  <canvas class="px-scroll-bridge" data-px-bridge data-from="#0b1218" data-to="#e9efec" height="152" aria-hidden="true"></canvas>
+
+  <!-- Band 10: Daylight Self-Host Relay Configurator & Buyer FAQ -->
+  <section class="band band-relay" id="relay" data-chapter="Self-Host Relay">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Memory-Only Deployment</p>
+          <h2>Launch a Blind Relay Node in Seconds</h2>
+        </div>
+        <p class="section-sub">Keep full custody of rendezvous traffic on your own VPS with zero dependencies and zero stored logs.</p>
+      </div>
+
+      <div class="relay-visual-row" data-visual>
+        <figure class="chamber-frame" data-visual-shape>
+          <img src="./img/relay-chamber.webp" width="1344" height="756" alt="Hollow smoked quartz and titanium relay chamber dissolving two emerald beams">
+        </figure>
+      </div>
+
+      <div class="relay-builder">
+        <div class="relay-controls liquid-glass glow-card">
+          <h3>Relay Settings</h3>
+          <label class="toggle-row">
+            <input type="checkbox" id="optServeApp" checked>
+            <span>Serve Messenger Interface on Root Path</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="optTrustProxy">
+            <span>Accept Reverse Proxy IP Headers</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="optPublicHost">
+            <span>Listen on Public Interfaces</span>
+          </label>
+          <div class="select-grid">
+            <div class="select-field">
+              <label for="optPort">Listen Port</label>
+              <select id="optPort">
+                <option value="8787" selected>8787 (Default)</option>
+                <option value="9000">9000 (Custom)</option>
+                <option value="18787">18787 (Local)</option>
+              </select>
+            </div>
+            <div class="select-field">
+              <label for="optTtl">Memory Expiry</label>
+              <select id="optTtl">
+                <option value="60000">60 Seconds</option>
+                <option value="120000" selected>120 Seconds</option>
+                <option value="300000">300 Seconds</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="relay-terminal" data-visual>
+          <div class="term-head">
+            <span>Terminal Launch Command</span>
+            <button class="btn btn-sm" id="copyLaunch" type="button">Copy</button>
+          </div>
+          <pre class="term-code" id="launchCode"><code>./launch.sh --serve-app</code></pre>
+          <svg class="relay-topo" viewBox="0 0 520 64" width="520" height="64" aria-hidden="true">
+            <rect x="2" y="4" width="144" height="56" rx="8" fill="#0d151c" stroke="#2a443d" stroke-width="1.5" />
+            <circle cx="28" cy="32" r="8" fill="#ff4d42" />
+            <line x1="44" y1="32" x2="124" y2="32" stroke="#2e4d45" stroke-width="2" />
+            <path class="packet-line" d="M 150 32 H 196" stroke="#5ee8b7" stroke-width="2" stroke-dasharray="5 4" />
+            <rect x="200" y="4" width="120" height="56" rx="8" fill="#131f28" stroke="#5ee8b7" stroke-width="1.5" />
+            <rect x="220" y="22" width="80" height="20" rx="4" fill="#1d352e" />
+            <path class="packet-line" d="M 324 32 H 370" stroke="#5ee8b7" stroke-width="2" stroke-dasharray="5 4" />
+            <rect x="374" y="4" width="144" height="56" rx="8" fill="#0d151c" stroke="#2a443d" stroke-width="1.5" />
+            <circle cx="492" cy="32" r="8" fill="#5ee8b7" />
+            <line x1="394" y1="32" x2="474" y2="32" stroke="#2e4d45" stroke-width="2" />
+          </svg>
+          <div class="posture-row" id="postureRow">
+            <span class="posture-chip">RAM Only</span>
+            <span class="posture-chip">16 KiB Max Envelope</span>
+            <span class="posture-chip">Strict Socket Rate Limit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-block">
+        <h3>Common Questions</h3>
+        <div class="faq-grid">
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faqPanel1">
+              <span>Can a relay host read messages or handshake keys?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faqPanel1">
+              <div class="faq-panel-inner">
+                <p>Never. The relay holds sealed offer and answer blobs in volatile RAM for up to 120 seconds, and messages travel peer-to-peer afterward.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faqPanel2">
+              <span>How do both people block invite interception?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faqPanel2">
+              <div class="faq-panel-inner">
+                <p>Both sides verify a 60-digit safety number derived from the active session keys over another channel before chat opens.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faqPanel3">
+              <span>Does anything stay on disk after closing the browser tab?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faqPanel3">
+              <div class="faq-panel-inner">
+                <p>Zero bytes remain. Ephemeral skips cookies, local storage, IndexedDB, and background workers completely.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faqPanel4">
+              <span>Can we run Ephemeral offline on an air-gapped machine?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faqPanel4">
+              <div class="faq-panel-inner">
+                <p>Yes. Save the standalone HTML build once and open it from disk in any modern browser.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Scrubbed Fine Bleeding Pixel Bridge (#e9efec -> #06090c) -->
+  <canvas class="px-scroll-bridge" data-px-bridge data-from="#e9efec" data-to="#06090c" height="152" aria-hidden="true"></canvas>
+
+  <!-- Band 11: Zero-Trace Dissolution Closing Stage + Rotating Curved Orbital Ring -->
+  <section class="band band-close px-grid-bg" data-chapter="Begin Without a Trace">
+    <div class="container">
+      <div class="close-stage" data-visual>
+        <div class="close-art" aria-hidden="true"></div>
+
+        <svg class="close-orbit" viewBox="0 0 680 680" width="680" height="680" aria-hidden="true">
+          <defs>
+            <path id="orbitCircle" d="M 340,340 m -262,0 a 262,262 0 1,1 524,0 a 262,262 0 1,1 -524,0" />
+          </defs>
+          <circle cx="340" cy="340" r="296" fill="none" stroke="rgba(255,77,66,0.22)" stroke-width="1" stroke-dasharray="6 10" />
+          <circle cx="340" cy="340" r="230" fill="none" stroke="rgba(94,232,183,0.2)" stroke-width="1" />
+          <text class="orbit-text">
+            <textPath href="#orbitCircle" startOffset="0%">PRIVATE ROOMS · ZERO DISK · X25519 AES-GCM · BURN ON EXIT · PRIVATE ROOMS · ZERO DISK · X25519 AES-GCM · </textPath>
+          </text>
+        </svg>
+
+        <div class="cta-banner liquid-glass glow-card" data-visual-shape>
+          <div class="cta-brand-copy">
+            <img class="brand-emblem cta-emblem" src="./img/triquetra-icon.svg" alt="Red Triquetra Knot Emblem" width="56" height="56">
+            <div>
+              <h2>Begin Without a Trace</h2>
+              <p>Open the standalone encrypted messenger directly in your browser with zero accounts, zero cookies, and zero disk storage.</p>
+            </div>
+          </div>
+          <div class="close-actions">
+            <a class="btn btn-primary" href="./app.html">Start a Private Room</a>
+            <a class="btn btn-ghost" href="./app.html" download="ephemeral-chat-v3.html">Download Standalone File</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <img class="brand-emblem" src="./img/triquetra-icon.svg" alt="Red Triquetra Knot Emblem" width="40" height="40">
+          <span>Ephemeral</span>
+          <span class="ver-badge">v3</span>
+        </div>
+        <p class="footer-note">Zero-disk WebCrypto messenger engineered strictly inside volatile browser RAM.</p>
+        <a class="btn btn-primary btn-sm" href="./app.html">Launch Private Room</a>
+      </div>
+
+      <nav class="footer-col" aria-label="Product Sections">
+        <h3>Product</h3>
+        <a href="#proof">Live Proof</a>
+        <a href="#lifecycle">Session Lifecycle</a>
+        <a href="#sandbox">WebCrypto Bench</a>
+        <a href="#compare">Messenger Safety</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Engineering Sections">
+        <h3>Engineering</h3>
+        <a href="#architecture">Zero-Server Spec</a>
+        <a href="#security">Optical Hardening</a>
+        <a href="#barriers">Breach Resistance</a>
+        <a href="#relay">Self-Host Relay</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-spec">X25519 · AES-256-GCM · 60-Digit Safety Check · Zero Disk Storage</p>
+      <a class="nl-backlink" href="https://nexuslink.gg/" target="_blank" rel="noopener noreferrer">Powered by Nexus Link</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+{
+  "targetUrl": "http://127.0.0.1:32897/",
+  "timestamp": "2026-12-14T18:48:48.413Z",
+  "pass": true,
+  "passedCount": 23,
+  "totalChecks": 23,
+  "failedChecks": [],
+  "checks": {
+    "border-padding": {
+      "pass": true,
+      "threshold": "cards >= 16px, controls >= 10x6px",
+      "count": 0,
+      "findings": []
+    },
+    "collisions": {
+      "pass": true,
+      "threshold": "0 overlaps > 4px, 0 leaf escapes, 0 squished cols < 175px",
+      "count": 0,
+      "findings": []
+    },
+    "measure": {
+      "pass": true,
+      "threshold": "30..92 rendered chars/line (desktop body)",
+      "samples": [
+        {
+          "element": "p.section-sub",
+          "avgCpl": 54,
+          "maxCpl": 56,
+          "widthPx": 468
+        },
+        {
+          "element": "p.sb-note",
+          "avgCpl": 40,
+          "maxCpl": 42,
+          "widthPx": 314
+        },
+        {
+          "element": "p.section-sub",
+          "avgCpl": 58,
+          "maxCpl": 62,
+          "widthPx": 468
+        },
+        {
+          "element": "p",
+          "avgCpl": 38,
+          "maxCpl": 40,
+          "widthPx": 309
+        },
+        {
+          "element": "p",
+          "avgCpl": 42,
+          "maxCpl": 47,
+          "widthPx": 314
+        },
+        {
+          "element": "p",
+          "avgCpl": 43,
+          "maxCpl": 45,
+          "widthPx": 314
+        }
+      ],
+      "count": 0,
+      "findings": []
+    },
+    "line-height": {
+      "pass": true,
+      "threshold": "body 1.35..2, headings 1..1.6",
+      "count": 0,
+      "findings": []
+    },
+    "type-scale": {
+      "pass": true,
+      "threshold": "H1/Body >= 1.75, body >= 15px, <= 9 sizes, <= 3 families",
+      "measured": {
+        "h1SizePx": 56,
+        "h2SizePx": 40,
+        "bodySizePx": 17,
+        "h1ToBodyRatio": 3.29,
+        "sizeClusterCount": 9,
+        "sizeClusters": [
+          12,
+          14,
+          16,
+          20,
+          22,
+          24,
+          32,
+          40,
+          56
+        ],
+        "fontFamilies": [
+          "Manrope",
+          "Red Hat Display"
+        ],
+        "h1Family": "Red Hat Display",
+        "bodyFamily": "Manrope"
+      },
+      "bannedTypefaceWarnings": [],
+      "findings": []
+    },
+    "contrast": {
+      "pass": true,
+      "threshold": "normal WCAG >= 4.5 & APCA >= 60; large WCAG >= 3 & APCA >= 45",
+      "count": 0,
+      "findings": []
+    },
+    "overflow": {
+      "pass": true,
+      "threshold": "0px horizontal overflow at 1440px and 390px",
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "desktopOffenders": [],
+      "mobileOffenders": []
+    },
+    "touch-targets": {
+      "pass": true,
+      "threshold": ">= 40x40px interactive controls at 390px",
+      "count": 0,
+      "findings": []
+    },
+    "spacing-tokens": {
+      "pass": true,
+      "threshold": "<= 25% off-4px-grid layout spacings",
+      "measuredCount": 83,
+      "offGridCount": 0,
+      "offGridPct": 0,
+      "findings": []
+    },
+    "copy-lint": {
+      "pass": true,
+      "threshold": "0 em/en dashes, 0 \"real\" intensifiers, 0 AI slop words/phrases, 0 obvious helper lines, 0 Title Case breaks on headings/menus/CTAs (brand nexuslink)",
+      "count": 0,
+      "findings": []
+    },
+    "placeholders": {
+      "pass": true,
+      "threshold": "0 visible TODO/TBD/lorem/placeholder/slot-id tokens",
+      "count": 0,
+      "findings": []
+    },
+    "links-assets": {
+      "pass": true,
+      "threshold": "0 HTTP >=400 assets/links, 0 broken images/anchors, 0 console/page errors",
+      "count": 0,
+      "findings": []
+    },
+    "image-weight": {
+      "pass": true,
+      "threshold": "hero <= 400KB, content <= 250KB, total <= 2048KB",
+      "imageCount": 4,
+      "totalImageKb": 133,
+      "largestImageKb": 52,
+      "findings": []
+    },
+    "lighthouse": {
+      "pass": true,
+      "threshold": "Mobile performance >= 90",
+      "engine": "cdp-cwv-fallback",
+      "score": 100,
+      "metrics": {
+        "fcpMs": 72,
+        "lcpMs": 72,
+        "tbtMs": 0,
+        "cls": 0,
+        "domNodes": 377,
+        "siMs": 72,
+        "totalByteWeight": 295379
+      }
+    },
+    "reduced-motion": {
+      "pass": true,
+      "threshold": "@media (prefers-reduced-motion: reduce) present when animated, 0 active animations > 50ms, 0 stuck opacity:0 above fold",
+      "hasMotionCss": true,
+      "hasReducedMotionMedia": true,
+      "findings": []
+    },
+    "visual-coverage": {
+      "pass": true,
+      "threshold": "first-screen >= 10% visual; every section >= 1 graphic (8% area or 0.2x text); every section >= 12 words painted after the scroll pass; SVG text >= 14px rendered at 1440 and 390",
+      "firstScreenVisualCount": 1,
+      "firstScreenVisualPct": 19.3,
+      "sectionElementCount": 6,
+      "sectionMeasuredCount": 6,
+      "unpaintedSections": [],
+      "gatedSections": [],
+      "sectionMetrics": [
+        {
+          "section": "section.band.band-hero",
+          "words": 53,
+          "pCount": 2,
+          "gfxCount": 1,
+          "visToSecPct": 30.1,
+          "visToTextRatio": 2.05
+        },
+        {
+          "section": "sandbox",
+          "words": 132,
+          "pCount": 3,
+          "gfxCount": 1,
+          "visToSecPct": 5.6,
+          "visToTextRatio": 0.63
+        },
+        {
+          "section": "architecture",
+          "words": 191,
+          "pCount": 3,
+          "gfxCount": 1,
+          "visToSecPct": 15.9,
+          "visToTextRatio": 1.3
+        },
+        {
+          "section": "security",
+          "words": 161,
+          "pCount": 8,
+          "gfxCount": 1,
+          "visToSecPct": 25.7,
+          "visToTextRatio": 1.28
+        },
+        {
+          "section": "relay",
+          "words": 119,
+          "pCount": 2,
+          "gfxCount": 1,
+          "visToSecPct": 14.2,
+          "visToTextRatio": 0.87
+        },
+        {
+          "section": "section.band.band-close",
+          "words": 25,
+          "pCount": 1,
+          "gfxCount": 1,
+          "visToSecPct": 53.1,
+          "visToTextRatio": 6.46
+        }
+      ],
+      "count": 0,
+      "findings": []
+    },
+    "text-density": {
+      "pass": true,
+      "threshold": "first-screen <= 90 words; section <= 260 words & <= 14 paragraphs; demo desc <= 100 chars",
+      "firstScreenWords": 85,
+      "count": 0,
+      "findings": []
+    },
+    "element-spacing": {
+      "pass": true,
+      "threshold": "sibling buttons >= 16px, btn-to-text >= 16px, p+p >= 12px, card-grid >= 16px, h1/h2-to-p >= 12px, price-pair >= 16px, struck <= 14px, grid-to-note >= 28px, block-to-next >= 40px, actions-to-list >= 32px",
+      "count": 0,
+      "findings": []
+    },
+    "hero-composition": {
+      "pass": true,
+      "threshold": "H1 2..8 words, <= 3 lines, lh 1.02..1.35, ls >= -0.04em, top space >= 20px",
+      "measured": {
+        "words": 4,
+        "lines": 2,
+        "lhRatio": 1.06,
+        "lsEm": -0.02,
+        "topClearancePx": 113
+      },
+      "count": 0,
+      "findings": []
+    },
+    "link-underlines": {
+      "pass": true,
+      "threshold": "0 underlined links outside running body prose",
+      "count": 0,
+      "findings": []
+    },
+    "display-font-geometry": {
+      "pass": true,
+      "threshold": "no wide/extended display faces; stretch <= 112.5%; glyphAspect <= 0.68 (<= 0.65 at w>=700)",
+      "samples": [
+        {
+          "tag": "h1",
+          "family": "Red Hat Display",
+          "weight": 700,
+          "stretchPct": 100,
+          "glyphAspect": 0.585
+        },
+        {
+          "tag": "h2",
+          "family": "Red Hat Display",
+          "weight": 700,
+          "stretchPct": 100,
+          "glyphAspect": 0.585
+        },
+        {
+          "tag": "h3",
+          "family": "Red Hat Display",
+          "weight": 700,
+          "stretchPct": 100,
+          "glyphAspect": 0.585
+        },
+        {
+          "tag": "h3",
+          "family": "Red Hat Display",
+          "weight": 700,
+          "stretchPct": 100,
+          "glyphAspect": 0.585
+        },
+        {
+          "tag": "h3",
+          "family": "Red Hat Display",
+          "weight": 700,
+          "stretchPct": 100,
+          "glyphAspect": 0.585
+        },
+        {
+          "tag": "h2",
+          "family": "Red Hat Display",
+          "weight": 700,
+          "stretchPct": 100,
+          "glyphAspect": 0.585
+        }
+      ],
+      "count": 0,
+      "findings": []
+    },
+    "liveliness": {
+      "pass": true,
+      "threshold": ">= 3 interactive/screen, >= 4 pointer-reactive elements, hover ratio >= 0.75, >= 2 animations/reveals",
+      "measured": {
+        "screens": 5.96,
+        "interactiveCount": 47,
+        "interactivePerScreen": 7.89,
+        "pointerReactiveCount": 14,
+        "hoverRatio": 0.95,
+        "animationCount": 2,
+        "reactiveSamples": [
+          {
+            "id": 0,
+            "mxShift": false,
+            "trShift": true,
+            "borderOrBgShift": false
+          },
+          {
+            "id": 1,
+            "mxShift": false,
+            "trShift": true,
+            "borderOrBgShift": false
+          },
+          {
+            "id": 2,
+            "mxShift": false,
+            "trShift": true,
+            "borderOrBgShift": false
+          },
+          {
+            "id": 3,
+            "mxShift": true,
+            "trShift": false,
+            "borderOrBgShift": false
+          },
+          {
+            "id": 4,
+            "mxShift": true,
+            "trShift": false,
+            "borderOrBgShift": false
+          },
+          {
+            "id": 5,
+            "mxShift": true,
+            "trShift": false,
+            "borderOrBgShift": false
+          }
+        ]
+      },
+      "count": 0,
+      "findings": []
+    },
+    "interactive-hit-test": {
+      "pass": true,
+      "threshold": "every visible interactive control must have pointerEvents !== none and receive document.elementFromPoint(cx, cy) at 1440 and 390",
+      "checkedCount": 76,
+      "count": 0,
+      "findings": []
+    }
+  }
+}
